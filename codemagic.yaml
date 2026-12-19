@@ -14,7 +14,7 @@ workflows:
           set -e
           ls -lh as-scanner-ios-v5.2.zip
           unzip -o as-scanner-ios-v5.2.zip
-          ls ASScanner.xcodeproj
+          cp -R as-scanner-ios/. . && ls ASScanner.xcodeproj
       - name: Build .app (unsigned)
         script: |
           set -e
