@@ -1,5 +1,5 @@
-# AS扫描 v4.7 — Codemagic 未签名 IPA（TrollStore 安装）
-# 独立仓库用：仓库根目录放本文件 + as-scanner-ios-v4.7.zip
+# AS扫描 v4.8 — Codemagic 未签名 IPA（TrollStore 安装）
+# 独立仓库用：仓库根目录放本文件 + as-scanner-ios-v4.8.zip
 # 若放进 cf-optimizer 同仓库：把下面 as-scanner 工作流并入现有 codemagic.yaml，
 # 现有 ios-unsigned-ipa 工作流原样保留不要改，触发时只选 as-scanner 工作流。
 workflows:
@@ -12,8 +12,8 @@ workflows:
       - name: Unzip AS scanner source
         script: |
           set -e
-          ls -lh as-scanner-ios-v4.7.zip
-          unzip -o as-scanner-ios-v4.7.zip
+          ls -lh as-scanner-ios-v4.8.zip
+          unzip -o as-scanner-ios-v4.8.zip
           ls ASScanner.xcodeproj
       - name: Build .app (unsigned)
         script: |
@@ -36,10 +36,10 @@ workflows:
           APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
           echo "APP=$APP"
           test -n "$APP"
-          rm -rf Payload as-scanner-unsigned-v4.7.ipa
+          rm -rf Payload as-scanner-unsigned-v4.8.ipa
           mkdir Payload
           cp -r "$APP" Payload/
-          zip -r as-scanner-unsigned-v4.7.ipa Payload
-          ls -lh as-scanner-unsigned-v4.7.ipa
+          zip -r as-scanner-unsigned-v4.8.ipa Payload
+          ls -lh as-scanner-unsigned-v4.8.ipa
     artifacts:
-      - as-scanner-unsigned-v4.7.ipa
+      - as-scanner-unsigned-v4.8.ipa
